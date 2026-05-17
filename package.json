@@ -1,5 +1,5 @@
 {
-  "name": "sprite-solver",
+  "name": "@kooltuoehias/sprite-solver",
   "version": "1.0.0",
   "description": "SPRITE algorithm implementation in TypeScript for research integrity checking.",
   "main": "dist/index.js",
@@ -40,6 +40,9 @@
   },
   "engines": {
     "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
   },
   "devDependencies": {
     "@types/benchmark": "^2.1.5",
