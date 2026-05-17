@@ -1,0 +1,36 @@
+{
+  "name": "sprite-solver",
+  "version": "1.0.0",
+  "description": "SPRITE algorithm implementation in TypeScript for research integrity checking.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "benchmark": "node --loader ts-node/esm benchmarks/index.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "sprite",
+    "research-integrity",
+    "statistics",
+    "mean",
+    "standard-deviation",
+    "distribution"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "@types/benchmark": "^2.1.5",
+    "@types/jest": "^30.0.0",
+    "benchmark": "^2.1.4",
+    "jest": "^30.4.2",
+    "ts-jest": "^29.4.9",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
+  }
+}
