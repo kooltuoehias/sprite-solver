@@ -18,16 +18,10 @@ If SPRITE cannot find any possible distribution, it suggests that the reported s
 - **Precision Handling**: Correctly handles floating-point rounding of reported means and standard deviations.
 - **Configurable**: Set custom timeouts and maximum solutions to find.
 
-## Installation
-
-```bash
-npm install sprite-solver
-```
-
 ## Usage
 
 ```typescript
-import { sprite } from 'sprite-solver';
+import { sprite } from '@kooltuoehias/sprite-solver';
 
 const result = sprite({
   n: 20,          // Sample size
