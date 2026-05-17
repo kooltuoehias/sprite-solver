@@ -2,3 +2,21 @@ node_modules/
 dist/
 *.log
 .DS_Store
+
+# Compiled artifacts outside dist/ (build via npm run build)
+src/*.js
+src/*.js.map
+src/*.d.ts
+src/*.d.ts.map
+test/*.js
+test/*.js.map
+test/*.d.ts
+test/*.d.ts.map
+benchmarks/*.js
+benchmarks/*.js.map
+benchmarks/*.d.ts
+benchmarks/*.d.ts.map
+
+# AI tool context files
+GEMINI.md
+GOAL.md

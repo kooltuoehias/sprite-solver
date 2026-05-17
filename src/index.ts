@@ -33,6 +33,7 @@ export interface SpriteResult {
   /** Time taken for the search in milliseconds */
   searchTime: number;
   /** Final status of the search */
+  // TODO: add 'PASS_SUSPECT' for cases where solutions exist but all distributions look pathological
   verdict: 'PASS' | 'FAIL' | 'TIMEOUT';
   /** Human-readable explanation of the result */
   explanation: string;
@@ -140,11 +141,15 @@ export function sprite(params: SpriteParams): SpriteResult {
   const searchTime = Date.now() - startTime;
   let explanation = '';
   if (verdict === 'PASS') {
-    explanation = `Found ${solutions.length} valid distribution(s).`;
+    explanation = `Found ${solutions.length} valid distribution(s). The reported statistics are mathematically possible.`;
   } else if (verdict === 'TIMEOUT') {
-    explanation = `Search timed out after ${searchTime}ms. Found ${solutions.length} solution(s) so far.`;
+    if (solutions.length > 0) {
+      explanation = `Search timed out after ${searchTime}ms with ${solutions.length} solution(s) found. Result is possible but search was incomplete.`;
+    } else {
+      explanation = `Search timed out after ${searchTime}ms. No solutions found within the time limit — possibility cannot be determined.`;
+    }
   } else {
-    explanation = `No valid distributions found within constraints.`;
+    explanation = `No valid distributions found. The reported statistics are mathematically impossible for an integer distribution within [${min}, ${max}] of size ${n}.`;
   }
 
   return {

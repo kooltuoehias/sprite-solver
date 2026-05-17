@@ -21,9 +21,26 @@
     "standard-deviation",
     "distribution"
   ],
-  "author": "",
+  "author": "kooltuoehias <knitehias@icloud.com>",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kooltuoehias/sprite-solver.git"
+  },
+  "homepage": "https://github.com/kooltuoehias/sprite-solver#readme",
+  "bugs": {
+    "url": "https://github.com/kooltuoehias/sprite-solver/issues"
+  },
   "type": "module",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "devDependencies": {
     "@types/benchmark": "^2.1.5",
     "@types/jest": "^30.0.0",
